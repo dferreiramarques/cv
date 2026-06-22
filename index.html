@@ -1,510 +1,357 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>David Marques – CV</title>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Ferreira Marques — CV · FedEx</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
-        html, body {
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            padding: 0;
-        }
+  :root {
+    --ink: #0D0D0D;
+    --mid: #4A4A4A;
+    --light: #9A9A9A;
+    --rule: #E0E0E0;
+    --accent: #FF3B1F;
+    --white: #FFFFFF;
+  }
 
-        body {
-            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: white;
-            font-size: 11pt;
-        }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        @page {
-            size: A4;
-            margin: 15mm 20mm;
-        }
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: #F7F6F3;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+  }
 
-        .page {
-            width: 100%;
-            max-width: 210mm;
-            height: auto;
-            padding: 20mm;
-            margin: 0 auto;
-            background: white;
-            box-sizing: border-box;
-        }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--white);
+    min-height: 100vh;
+  }
 
-        /* HEADER */
-        .header {
-            margin-bottom: 24px;
-        }
+  .header {
+    padding: 56px 64px 40px;
+    border-bottom: 1px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: end;
+  }
 
-        .name {
-            font-size: 32pt;
-            font-weight: 700;
-            color: #00897b;
-            margin-bottom: 6px;
-            letter-spacing: -0.5px;
-        }
+  .name { font-size: 48px; font-weight: 700; letter-spacing: -1.5px; line-height: 1; margin-bottom: 12px; }
+  .name span { color: var(--accent); }
 
-        .contact-info {
-            display: flex;
-            gap: 20px;
-            font-size: 9.5pt;
-            color: #666;
-            margin-bottom: 4px;
-        }
+  .title-line { font-family: 'Space Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 3px; color: var(--mid); margin-bottom: 4px; }
+  .tagline { font-size: 15px; color: var(--mid); max-width: 480px; line-height: 1.55; }
 
-        .contact-info span {
-            display: inline-block;
-        }
+  .contact-block { text-align: right; }
+  .contact-block a, .contact-block span { display: block; font-family: 'Space Mono', monospace; font-size: 11px; color: var(--mid); text-decoration: none; letter-spacing: 0.5px; line-height: 1.9; }
+  .contact-block a:hover { color: var(--accent); }
 
-        .contact-info a {
-            color: #00897b;
-            text-decoration: none;
-        }
+  .body { display: grid; grid-template-columns: 1fr 260px; }
+  .main { padding: 48px 64px 64px; border-right: 1px solid var(--rule); }
+  .sidebar { padding: 48px 32px 64px; }
 
-        /* SECTION TITLES */
-        .section {
-            margin-bottom: 18px;
-            page-break-inside: avoid;
-        }
+  .section { margin-bottom: 48px; }
 
-        .section-title {
-            font-size: 11.5pt;
-            font-weight: 700;
-            color: #00897b;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #00897b;
-        }
+  .section-label { font-family: 'Space Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 3px; color: var(--accent); margin-bottom: 20px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: inline-block; }
 
-        /* SUMMARY */
-        .summary-text {
-            font-size: 10.5pt;
-            line-height: 1.6;
-            color: #444;
-            text-align: justify;
-        }
+  .job { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--rule); }
+  .job:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
 
-        /* EXPERIENCE */
-        .job-entry {
-            margin-bottom: 16px;
-            page-break-inside: avoid;
-        }
+  .job-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 3px; }
+  .job-title { font-size: 15.5px; font-weight: 600; letter-spacing: -0.2px; }
+  .job-period { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--light); white-space: nowrap; padding-top: 3px; }
+  .job-org { font-size: 13px; font-weight: 500; color: var(--mid); margin-bottom: 10px; }
+  .job-org .location { color: var(--light); font-weight: 400; }
+  .job-org .sub { font-size: 11.5px; color: var(--light); font-weight: 400; display: block; margin-top: 1px; font-style: italic; }
 
-        .job-period {
-            font-size: 9pt;
-            font-weight: 600;
-            color: #666;
-            margin-bottom: 2px;
-        }
+  .job-desc { font-size: 13px; color: var(--mid); line-height: 1.65; margin-bottom: 10px; }
 
-        .job-title {
-            font-size: 10.5pt;
-            font-weight: 700;
-            color: #1a3a52;
-            margin-bottom: 2px;
-        }
+  .highlights { list-style: none; margin-bottom: 10px; }
+  .highlights li { font-size: 13px; color: var(--mid); line-height: 1.55; padding-left: 14px; position: relative; margin-bottom: 4px; }
+  .highlights li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 2px; }
 
-        .job-company {
-            font-size: 10pt;
-            font-weight: 600;
-            color: #00897b;
-            margin-bottom: 8px;
-        }
+  .job-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .tag { font-family: 'Space Mono', monospace; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.8px; padding: 3px 8px; border: 1px solid var(--rule); color: var(--mid); border-radius: 2px; }
 
-        .job-description {
-            font-size: 10pt;
-            line-height: 1.5;
-            color: #555;
-        }
+  .sidebar .section { margin-bottom: 32px; }
+  .skill-group { margin-bottom: 18px; }
+  .skill-group-name { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--ink); margin-bottom: 5px; }
+  .skill-list { font-size: 12.5px; color: var(--mid); line-height: 1.85; }
 
-        .job-description ul {
-            margin-left: 18px;
-            margin-top: 6px;
-        }
+  .education-item { margin-bottom: 18px; }
+  .edu-degree { font-size: 13px; font-weight: 600; line-height: 1.3; }
+  .edu-school { font-size: 12px; color: var(--mid); }
+  .edu-year { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--light); }
 
-        .job-description li {
-            margin-bottom: 4px;
-        }
+  .lang-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .lang-name { font-size: 13px; font-weight: 500; }
+  .lang-level { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--light); }
+  .dot-row { display: flex; gap: 5px; margin-top: 3px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rule); }
+  .dot.filled { background: var(--accent); }
 
-        /* EDUCATION */
-        .edu-entry {
-            margin-bottom: 12px;
-            page-break-inside: avoid;
-        }
-
-        .edu-year {
-            font-size: 9pt;
-            font-weight: 600;
-            color: #666;
-            margin-bottom: 2px;
-        }
-
-        .edu-degree {
-            font-size: 10.5pt;
-            font-weight: 700;
-            color: #1a3a52;
-            margin-bottom: 2px;
-        }
-
-        .edu-school {
-            font-size: 10pt;
-            font-weight: 600;
-            color: #00897b;
-        }
-
-        /* SKILLS */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px 24px;
-            font-size: 10pt;
-        }
-
-        .skill-item {
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-            color: #444;
-        }
-
-        .skill-bullet {
-            color: #00897b;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        /* LANGUAGES */
-        .language-item {
-            margin-bottom: 12px;
-            page-break-inside: avoid;
-        }
-
-        .language-name {
-            font-size: 10pt;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 4px;
-        }
-
-        .language-level {
-            font-size: 9pt;
-            color: #888;
-            margin-bottom: 4px;
-        }
-
-        .language-bar {
-            height: 8px;
-            background: #e0e0e0;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .language-bar-fill {
-            height: 100%;
-            background: #00897b;
-            border-radius: 4px;
-        }
-
-        /* CERTIFICATIONS */
-        .cert-item {
-            font-size: 10pt;
-            color: #444;
-            margin-bottom: 6px;
-            padding-left: 14px;
-            position: relative;
-        }
-
-        .cert-item:before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            color: #00897b;
-            font-weight: bold;
-        }
-
-        @media print {
-            body, html {
-                width: 100%;
-                height: 100%;
-                margin: 0;
-                padding: 0;
-            }
-            .page {
-                margin: 0;
-                padding: 20mm;
-                width: 100%;
-                page-break-after: always;
-                box-shadow: none;
-            }
-        }
-    </style>
+  @media print {
+    body { background: white; }
+    .page { max-width: 100%; }
+    .header { padding: 40px 48px 32px; }
+    .main { padding: 36px 48px 48px; }
+    .sidebar { padding: 36px 28px 48px; }
+    .name { font-size: 38px; }
+  }
+</style>
 </head>
 <body>
-    <div class="page">
+<div class="page">
 
-        <!-- HEADER -->
-        <div class="header">
-            <div class="name">DAVID MARQUES</div>
-            <div class="contact-info">
-                <span>Porto, Portugal</span>
-                <span>|</span>
-                <span><a href="mailto:dferreiramarques@gmail.com">dferreiramarques@gmail.com</a></span>
-                <span>|</span>
-                <span><a href="https://linkedin.com/in/dferreiramarques">linkedin.com/in/dferreiramarques</a></span>
-            </div>
-        </div>
-
-        <!-- SUMMARY -->
-        <div class="section">
-            <div class="section-title">RESUMO PROFISSIONAL</div>
-            <div class="summary-text">
-                Líder criativo e gestor de programas com 15+ anos de experiência em planeamento estratégico, coordenação de programas, produção de eventos e inovação digital. Experiência comprovada na liderança de equipas multidisciplinares, gestão de projetos complexos e transformação organizacional. Dedicado a promover literacia digital, envolvimento comunitário e soluções inovadoras. Certificado em metodologias Agile e Lean Six Sigma, com histórico de entrega de impacto mensurável em ambientes educacionais e corporativos.
-            </div>
-        </div>
-
-        <!-- EXPERIENCE -->
-        <div class="section">
-            <div class="section-title">EXPERIÊNCIA PROFISSIONAL</div>
-
-            <div class="job-entry">
-                <div class="job-period">07/2025 a Presente</div>
-                <div class="job-title">Gestor de Programas (Projeto Norte 2030)</div>
-                <div class="job-company">CDI Portugal – Centro de Inovação Carlos Fiolhais — Maia</div>
-                <div class="job-description">
-                    <ul>
-                        <li>Gestor de programas de inovação para literacia digital e envolvimento comunitário em 7 universos temáticos (CODE, BOT, PLAY, MAKE, GREEN, VOICE, LINK).</li>
-                        <li>Coordenação de iniciativas com escolas, autarquia, empresas locais e famílias para promover literacia digital juvenil (12–18 anos).</li>
-                        <li>Supervisão de programas educacionais incluindo InGaming esports, Code&Craft, 3D for a Cause e atividades maker.</li>
-                        <li>Garantia de alinhamento com objetivos de financiamento Norte 2030 e métricas de impacto comunitário.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="job-entry">
-                <div class="job-period">2025</div>
-                <div class="job-title">Gestor de Produção</div>
-                <div class="job-company">Orquestra Portuguesa de Guitarras e Bandolins — Portugal</div>
-                <div class="job-description">
-                    <ul>
-                        <li>Gestão de logística de produção de eventos e coordenação de concertos em múltiplas apresentações da temporada 2025.</li>
-                        <li>Supervisão de orçamentação, gestão de palco e execução no terreno de eventos de grande escala.</li>
-                        <li>Coordenação com equipas técnicas e artísticas para garantir entrega perfeita de produção.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="job-entry">
-                <div class="job-period">02/2024 a Presente</div>
-                <div class="job-title">Sócio</div>
-                <div class="job-company">Devity Studio — Portugal</div>
-                <div class="job-description">
-                    <ul>
-                        <li>Diretor de Arte, Curador de Exposições e Produtor de iniciativas culturais e projetos artísticos.</li>
-                        <li>Gestão de design de exposições, residências artísticas, iniciativas de publicação e estratégia digital.</li>
-                        <li>Ponte entre ideias inovadoras e cultura material através de projetos de transformação cultural impactante.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="job-entry">
-                <div class="job-period">05/2024 a 12/2024</div>
-                <div class="job-title">Innovation Principal</div>
-                <div class="job-company">FARFETCH — Porto</div>
-                <div class="job-description">
-                    <ul>
-                        <li>Liderança de iniciativas estratégicas de inovação impulsionando transformação digital e exploração de tecnologias emergentes.</li>
-                        <li>Desenvolvimento de roadmap de inovação alinhado com objetivos de negócio e tendências de mercado.</li>
-                        <li>Gestão de projetos de inovação complexos da conceção à implementação com colaboração multidisciplinar.</li>
-                        <li>Rastreamento de KPIs e métricas de desempenho para medir impacto de inovação e impulsionar melhoria contínua.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="job-entry">
-                <div class="job-period">01/2022 a 05/2024</div>
-                <div class="job-title">Gestor de Produção Sénior</div>
-                <div class="job-company">FARFETCH — Porto</div>
-                <div class="job-description">
-                    <ul>
-                        <li>Supervisão de departamento de pós-produção global com visão estratégica e liderança operacional.</li>
-                        <li>Gestão e mentoria de equipa de profissionais, promovendo cultura de alto desempenho e desenvolvimento de talentos.</li>
-                        <li>Promoção de design thinking e inovação no processo criativo, resultando em transformação departamental.</li>
-                        <li>Colaboração multidisciplinar para garantir alinhamento e consistência na entrega de experiência de marca.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="job-entry">
-                <div class="job-period">01/2017 a 01/2019</div>
-                <div class="job-title">UX Designer / Gestor de Design</div>
-                <div class="job-company">Namecheap, Inc. — Remoto</div>
-                <div class="job-description">
-                    <ul>
-                        <li>Estabelecimento de equipa global UX no recém-criado departamento de design através de recrutamento e integração.</li>
-                        <li>Definição de backlogs de produtos e contribuição para definição de backlog através de pesquisa de utilizadores e colaboração com stakeholders.</li>
-                        <li>Atuação como Scrum Master em projetos agile escaláveis, facilitando cerimónias e garantindo entrega de soluções de qualidade.</li>
-                        <li>Mentoria de equipas de design em escritórios de Porto, Leiria e Kharkiv, construindo cultura centrada em design em toda a organização.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="job-entry">
-                <div class="job-period">02/2019 a 07/2019</div>
-                <div class="job-title">Designer Responsável</div>
-                <div class="job-company">SURFnCODE — Porto</div>
-                <div class="job-description">
-                    <ul>
-                        <li>Facilitação do sucesso de startups em fase inicial através de processos de desenvolvimento de produtos e design orientados.</li>
-                        <li>Condução de sessões de descoberta e refinamento de designs de produtos para apresentações de investidores em seed rounds.</li>
-                        <li>Consultoria em workshops de descoberta com startups em Porto e Londres, identificando propostas de valor únicas.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="job-entry">
-                <div class="job-period">09/2007 a 12/2017</div>
-                <div class="job-title">Professor & Coordenador de Curso</div>
-                <div class="job-company">ESAD – Escola Superior de Artes e Design — Porto</div>
-                <div class="job-description">
-                    <ul>
-                        <li>Coordenação de curso de Design de Produto e ministração de aulas em artes digitais, novos media, modelação e prototipagem.</li>
-                        <li>Representante no Conselho Pedagógico contribuindo para decisões académicas e melhoria curricular.</li>
-                        <li>Organização de Workshop SummerLab sobre Cordófones e Objetos Sonoros; Lecionou na Vilnius College of Design.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- EDUCATION -->
-        <div class="section">
-            <div class="section-title">FORMAÇÃO ACADÉMICA</div>
-
-            <div class="edu-entry">
-                <div class="edu-year">2011 – 2012</div>
-                <div class="edu-degree">Mestrado em Artes, Design Industrial e Design de Produto</div>
-                <div class="edu-school">ESAD – Escola Superior de Artes e Design — Porto</div>
-            </div>
-
-            <div class="edu-entry">
-                <div class="edu-year">2006 – 2007</div>
-                <div class="edu-degree">Licenciatura em Design de Produto</div>
-                <div class="edu-school">ESAD – Escola Superior de Artes e Design — Porto</div>
-            </div>
-
-            <div class="edu-entry">
-                <div class="edu-year">2000 – 2005</div>
-                <div class="edu-degree">Licenciatura em Design</div>
-                <div class="edu-school">ESAD – Escola Superior de Artes e Design — Porto</div>
-            </div>
-        </div>
-
-        <!-- SKILLS -->
-        <div class="section">
-            <div class="section-title">COMPETÊNCIAS</div>
-            <div class="skills-grid">
-                <div class="skill-item">
-                    <span class="skill-bullet">•</span>
-                    <span>Gestão de Programas e Projetos</span>
-                </div>
-                <div class="skill-item">
-                    <span class="skill-bullet">•</span>
-                    <span>Produção de Eventos e Logística</span>
-                </div>
-                <div class="skill-item">
-                    <span class="skill-bullet">•</span>
-                    <span>Planeamento Estratégico</span>
-                </div>
-                <div class="skill-item">
-                    <span class="skill-bullet">•</span>
-                    <span>Liderança de Equipas e Mentoria</span>
-                </div>
-                <div class="skill-item">
-                    <span class="skill-bullet">•</span>
-                    <span>Inovação Digital e Transformação</span>
-                </div>
-                <div class="skill-item">
-                    <span class="skill-bullet">•</span>
-                    <span>Colaboração Multidisciplinar</span>
-                </div>
-                <div class="skill-item">
-                    <span class="skill-bullet">•</span>
-                    <span>Metodologias Agile e Scrum</span>
-                </div>
-                <div class="skill-item">
-                    <span class="skill-bullet">•</span>
-                    <span>Design Thinking e Inovação</span>
-                </div>
-                <div class="skill-item">
-                    <span class="skill-bullet">•</span>
-                    <span>Gestão de Orçamentos e Custos</span>
-                </div>
-                <div class="skill-item">
-                    <span class="skill-bullet">•</span>
-                    <span>Tomada de Decisão Baseada em Dados</span>
-                </div>
-                <div class="skill-item">
-                    <span class="skill-bullet">•</span>
-                    <span>Envolvimento de Stakeholders</span>
-                </div>
-                <div class="skill-item">
-                    <span class="skill-bullet">•</span>
-                    <span>Desenvolvimento Comunitário</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- LANGUAGES -->
-        <div class="section">
-            <div class="section-title">LÍNGUAS</div>
-
-            <div class="language-item">
-                <div class="language-name">Português</div>
-                <div class="language-level">Língua Materna</div>
-                <div class="language-bar">
-                    <div class="language-bar-fill" style="width: 100%;"></div>
-                </div>
-            </div>
-
-            <div class="language-item">
-                <div class="language-name">Inglês</div>
-                <div class="language-level">Fluente (C1)</div>
-                <div class="language-bar">
-                    <div class="language-bar-fill" style="width: 90%;"></div>
-                </div>
-            </div>
-
-            <div class="language-item">
-                <div class="language-name">Espanhol</div>
-                <div class="language-level">Intermédio (B1)</div>
-                <div class="language-bar">
-                    <div class="language-bar-fill" style="width: 60%;"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- CERTIFICATIONS -->
-        <div class="section">
-            <div class="section-title">CERTIFICAÇÕES</div>
-            <div class="cert-item">Certified Scrum Master</div>
-            <div class="cert-item">Certified Lean Six Sigma Yellow Belt</div>
-            <div class="cert-item">Design Thinking: Customer Journey Mapping</div>
-            <div class="cert-item">User Stories for Agile Scrum</div>
-            <div class="cert-item">VSM (Value Stream Mapping) Specialist</div>
-        </div>
-
+  <header class="header">
+    <div>
+      <div class="title-line">Gestão de Processos & Operações</div>
+      <h1 class="name">David Ferreira<br><span>Marques</span></h1>
+      <p class="tagline">Gestor com 15+ anos de experiência a liderar equipas multidisciplinares, a desenhar e otimizar processos operacionais e a garantir entrega consistente em ambientes exigentes e em constante mudança.</p>
     </div>
+    <div class="contact-block">
+      <span>Porto / Maia, Portugal</span>
+      <a href="mailto:dferreiramarques@gmail.com">dferreiramarques@gmail.com</a>
+      <a href="https://linkedin.com/in/dferreiramarques">linkedin.com/in/dferreiramarques</a>
+    </div>
+  </header>
+
+  <div class="body">
+    <main class="main">
+
+      <section class="section">
+        <div class="section-label">Experiência Profissional</div>
+
+        <!-- CICF -->
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Responsável de Operações & Programas</div>
+            <div class="job-period">2025 — atual</div>
+          </div>
+          <div class="job-org">CDI Portugal · Centro de Inovação Carlos Fiolhais <span class="location">· Maia</span></div>
+          <p class="job-desc">Liderança operacional de um laboratório de inovação social co-financiado pelo Norte 2030, com gestão direta de equipa, programas, orçamento e indicadores de desempenho. Conceção, implementação e melhoria contínua de oito programas em simultâneo.</p>
+          <ul class="highlights">
+            <li>Definição de performance estratégica e monitorização de OKRs e KPIs trimestrais para toda a operação</li>
+            <li>Gestão de múltiplos processos em paralelo com recursos limitados e prazos rígidos (financiamento público)</li>
+            <li>Coordenação com entidades externas: Câmara Municipal da Maia, parceiros europeus, British Esports Federation</li>
+            <li>Recrutamento, onboarding e supervisão de equipa multidisciplinar</li>
+            <li>Implementação de fluxos de trabalho e ferramentas de gestão operacional próprias</li>
+          </ul>
+          <div class="job-tags">
+            <span class="tag">Gestão de Equipas</span><span class="tag">OKRs / KPIs</span><span class="tag">Processos</span><span class="tag">Orçamento</span><span class="tag">Multi-projeto</span>
+          </div>
+        </div>
+
+        <!-- FARFETCH Innovation Principal -->
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Innovation Principal</div>
+            <div class="job-period">2023 — 2025</div>
+          </div>
+          <div class="job-org">FARFETCH <span class="location">· Porto</span></div>
+          <p class="job-desc">Liderança de processos de inovação de produto em paralelo com funções operacionais. Responsável pela cadência e qualidade dos ciclos de discovery, prototipagem e validação, articulando equipas de produção de fotografia, video e 3D.</p>
+          <ul class="highlights">
+            <li>Coordenação transversal dodesenvolvimento da fundação de processos AI que automatizaram toda a pós-produção de fotografia</li>
+            <li>Gestão de stakeholders com prioridades divergentes e timelines apertadas</li>
+            <li>Definição e melhoria de processos de trabalho em equipas distribuídas globalmente</li>
+          </ul>
+          <div class="job-tags">
+            <span class="tag">Inovação de Produto</span><span class="tag">Stakeholder Management</span><span class="tag">Agile</span><span class="tag">Equipas Globais</span>
+          </div>
+        </div>
+
+        <!-- FARFETCH Gestor de Produção -->
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Gestor de Produção Internacional</div>
+            <div class="job-period">2020 — 2025</div>
+          </div>
+          <div class="job-org">FARFETCH <span class="location">· Porto</span></div>
+          <p class="job-desc">Gestão de processos de produção dos estudios de fotografia (PT, BR, US, HK) em empresa cotada em bolsa com mais de 5.000 colaboradores. Coordenação de fluxos de trabalho entre equipas e parceiros distribuídos globalmente, com foco em qualidade, prazo e eficiência operacional.</p>
+          <ul class="highlights">
+            <li>Gestão de pipelines de produção com múltiplos fornecedores e equipas internacionais</li>
+            <li>Desenvolvimento e otimização de processos de entrega em contexto de alto volume</li>
+            <li>Reporte de métricas operacionais a gestão sénior e stakeholders executivos</li>
+            <li>Resolução de bloqueios e gestão de risco em projetos críticos de negócio</li>
+          </ul>
+          <div class="job-tags">
+            <span class="tag">Gestão de Produção</span><span class="tag">Operações Internacionais</span><span class="tag">Fornecedores</span><span class="tag">Métricas</span><span class="tag">Alto Volume</span>
+          </div>
+        </div>
+
+        <!-- Creative Oscillator -->
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Fundador & Gestor</div>
+            <div class="job-period">2024 — atual</div>
+          </div>
+          <div class="job-org">Creative Oscillator <span class="location">· Porto</span>
+            <span class="sub">Marcas: Monco (consultoria de gestão da mudança) · Devity Studio (design e criatividade)</span>
+          </div>
+          <p class="job-desc">Estrutura empresarial que agrega duas marcas de serviço. Responsável pela operação, posicionamento estratégico e definição de portfolio.</p>
+          <ul class="highlights">
+            <li>Desenvolvimento de processos replicáveis de entrega para projetos de consultoria de integração de IA na estratégia empresarial</li>
+            <li>Gestão de pipeline comercial e coordenação de equipa em regime remoto</li>
+          </ul>
+          <div class="job-tags">
+            <span class="tag">Gestão da Mudança</span><span class="tag">Consultoria</span><span class="tag">Design</span><span class="tag">Operações</span>
+          </div>
+        </div>
+
+        
+        <!-- Surf&Code -->
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Lead Designer - Platform team</div>
+            <div class="job-period">2019 — 2020</div>
+          </div>
+          <div class="job-org">Surf & Code <span class="location">· Matosinhos - Londres</span></div>
+          <p class="job-desc">Gestão da equipa de design de produto de uma aceleradora de startups. Responsável pela cadência operacional de sprints, qualidade de entrega e alinhamento entre stakeholders internacionais.</p>
+          <ul class="highlights">
+            <li>Dinamização de workshops de ideação e validação de produto para financiamento</li>
+            <li>Liderança da equipa de protótipos e de user research</li>
+            <li>Definição e aplicação de framework "product-market validation"</li>
+          </ul>
+          <div class="job-tags">
+            <span class="tag">Scrum</span><span class="tag">Gestão de Equipa</span><span class="tag">Métricas de Entrega</span><span class="tag">Melhoria Contínua</span>
+          </div>
+        </div>
+
+        <!-- Namecheap -->
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Scrum Master & Design Manager</div>
+            <div class="job-period">2016 — 2019</div>
+          </div>
+          <div class="job-org">Namecheap <span class="location">· Porto (remoto)</span></div>
+          <p class="job-desc">Gestão de equipas em contexto ágil. Responsável pela cadência operacional de sprints, qualidade de entrega e alinhamento entre stakeholders internacionais (PT, US, UK, UA, IN).</p>
+          <ul class="highlights">
+            <li>Implementação e otimização de processos Scrum adaptados ao contexto da equipa - UX Design Framework</li>
+            <li>Remoção de bloqueios operacionais e garantia de fluxo de entrega contínuo</li>
+            <li>Reporting regular de métricas de desempenho a gestão sénior</li>
+          </ul>
+          <div class="job-tags">
+            <span class="tag">Scrum</span><span class="tag">Gestão de Equipa</span><span class="tag">Métricas de Entrega</span><span class="tag">Melhoria Contínua</span>
+          </div>
+        </div>
+
+        <!-- ESAD -->
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Coordenador Pedagógico</div>
+            <div class="job-period">2010 — 2015</div>
+          </div>
+          <div class="job-org">ESAD — Escola Superior de Artes e Design <span class="location">· Matosinhos</span></div>
+          <p class="job-desc">Coordenação operacional de cursos de design. Gestão de calendários, docentes, parcerias com indústria e processos de avaliação de desempenho.</p>
+          <div class="job-tags">
+            <span class="tag">Coordenação Operacional</span><span class="tag">Gestão de Equipas</span><span class="tag">Planeamento</span>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Professor Assisnte</div>
+            <div class="job-period">2007 — 2015</div>
+          </div>
+          <div class="job-org">ESAD — Escola Superior de Artes e Design <span class="location">· Matosinhos</span></div>
+          <p class="job-desc">Coordenação operacional das unidades curriculares de Projeto I, Modelos e Protótipos, Laboratório Digital. Definição de programa e learning outcomes.</p>
+          <div class="job-tags">
+            <span class="tag">Coordenação Operacional</span><span class="tag">Gestão de Equipas</span><span class="tag">Planeamento</span>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="section" style="margin-bottom:0">
+        <div class="section-label">Competências de Gestão</div>
+        <ul class="highlights" style="margin-top:12px">
+          <li>Planeamento e otimização de processos operacionais com foco em eficiência e escalabilidade</li>
+          <li>Gestão de equipas multidisciplinares em ambientes de alta pressão e múltiplas prioridades</li>
+          <li>Definição, acompanhamento e reporte de KPIs e métricas de desempenho</li>
+          <li>Comunicação clara com stakeholders de diferentes níveis hierárquicos e perfis</li>
+          <li>Implementação de sistemas e ferramentas de gestão adaptados ao contexto operacional</li>
+          <li>Capacidade de aprender rapidamente novos domínios e contextos de negócio</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <aside class="sidebar">
+
+      <section class="section">
+        <div class="section-label">Ferramentas & Métodos</div>
+        <div class="skill-group">
+          <div class="skill-group-name">Gestão de Projetos</div>
+          <div class="skill-list">Scrum / Agile<br>OKRs & KPIs<br>Gestão por objetivos<br>Lean / Melhoria Contínua<br>Planeamento de recursos</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-name">Ferramentas Digitais</div>
+          <div class="skill-list">Jira · Notion · Asana<br>Google Workspace<br>Microsoft 365<br>Dashboards & reporting<br>Ferramentas de IA / automação</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-name">Competências Transversais</div>
+          <div class="skill-list">Liderança de equipas<br>Resolução de problemas<br>Comunicação executiva<br>Gestão de fornecedores<br>Documentação de processos</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Educação</div>
+        <div class="education-item">
+          <div class="edu-degree">Licenciatura em Design Industrial</div>
+          <div class="edu-school">ESAD — Escola Superior de Artes e Design</div>
+          <div class="edu-year">Matosinhos</div>
+          <div class="edu-degree">Pós-graduação em Gestão do Design</div>
+          <div class="edu-school">ESAD — Escola Superior de Artes e Design</div>
+          <div class="edu-year">Matosinhos</div>
+          <div class="edu-degree">MA - New Porduct Development</div>
+          <div class="edu-school">ESAD — Escola Superior de Artes e Design</div>
+          <div class="edu-year">Matosinhos</div>
+          <div class="edu-degree">Learning from Users</div>
+          <div class="edu-school">Fraunhofer</div>
+          <div class="edu-year">Porto</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Línguas</div>
+        <div class="lang-item">
+          <div>
+            <div class="lang-name">Português</div>
+            <div class="dot-row"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+          </div>
+          <div class="lang-level">Nativo</div>
+        </div>
+        <div class="lang-item">
+          <div>
+            <div class="lang-name">Inglês</div>
+            <div class="dot-row"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div>
+          </div>
+          <div class="lang-level">Fluente</div>
+        </div>
+        <div class="lang-item">
+          <div>
+            <div class="lang-name">Espanhol</div>
+            <div class="dot-row"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div></div>
+          </div>
+          <div class="lang-level">Intermédio</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Perfil</div>
+        <div class="skill-list" style="line-height:1.7">
+          Habituado a gerir operações complexas com múltiplas variáveis em simultâneo. Orientado para resultados, com forte capacidade de estruturar ambiguidade em planos executáveis. Confortável a liderar pessoas, a comunicar com stakeholders exigentes e a trabalhar sob pressão com prazos não negociáveis.
+        </div>
+      </section>
+
+    </aside>
+  </div>
+</div>
 </body>
 </html>
