@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Ferreira Marques — CV Extended</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --ink: #0D0D0D; --mid: #4A4A4A; --light: #9A9A9A;
+    --rule: #E0E0E0; --accent: #FF3B1F; --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: #F7F6F3;
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--white);
+    min-height: 100vh;
+  }
+
+  .header {
+    padding: 48px 64px 32px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .header-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 18px;
+  }
+
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 3.5px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .name {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1;
+  }
+
+  .contact-block { text-align: right; padding-top: 4px; }
+  .contact-block a, .contact-block span {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--mid);
+    text-decoration: none;
+    line-height: 2;
+  }
+  .contact-block a:hover { color: var(--accent); }
+
+  .positioning {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.65;
+    max-width: 680px;
+    border-left: 3px solid var(--accent);
+    padding-left: 16px;
+  }
+  .positioning strong { color: var(--ink); font-weight: 600; }
+
+  .body { display: grid; grid-template-columns: 1fr 260px; }
+  .main { padding: 40px 52px 64px 64px; border-right: 1px solid var(--rule); }
+  .sidebar { padding: 40px 36px 64px 28px; }
+
+  .section { margin-bottom: 40px; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 3.5px;
+    color: var(--accent);
+    padding-bottom: 7px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+
+  .job { margin-bottom: 26px; padding-bottom: 26px; border-bottom: 1px solid var(--rule); }
+  .job:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .job-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 2px; }
+  .job-title { font-size: 15px; font-weight: 600; letter-spacing: -0.2px; line-height: 1.25; }
+  .job-period { font-family: 'Space Mono', monospace; font-size: 9.5px; color: var(--light); white-space: nowrap; padding-top: 3px; }
+  .job-org { font-size: 12px; font-weight: 500; color: var(--mid); margin-bottom: 8px; }
+  .job-org .loc { color: var(--light); font-weight: 400; }
+  .job-org .sub { display: block; font-size: 11px; color: var(--light); font-style: italic; margin-top: 2px; }
+  .job-desc { font-size: 12.5px; color: var(--mid); line-height: 1.65; margin-bottom: 8px; }
+
+  .highlights { list-style: none; margin-bottom: 8px; }
+  .highlights li {
+    font-size: 12.5px; color: var(--mid); line-height: 1.55;
+    padding-left: 14px; position: relative; margin-bottom: 4px;
+  }
+  .highlights li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-size: 10px; top: 3px; }
+  .highlights li strong { color: var(--ink); }
+
+  .job-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .tag {
+    font-family: 'Space Mono', monospace; font-size: 8.5px;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    padding: 2px 7px; border: 1px solid var(--rule); color: var(--light); border-radius: 2px;
+  }
+
+  .sidebar .section { margin-bottom: 28px; }
+  .skill-group { margin-bottom: 14px; }
+  .skill-group-name { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--ink); margin-bottom: 5px; }
+  .skill-list { font-size: 12px; color: var(--mid); line-height: 1.85; }
+
+  .cert-item { font-size: 12px; color: var(--mid); line-height: 1.5; padding-left: 13px; position: relative; margin-bottom: 5px; }
+  .cert-item::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-size: 10px; }
+
+  .edu-item { margin-bottom: 12px; }
+  .edu-degree { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+  .edu-school { font-size: 11.5px; color: var(--mid); }
+  .edu-year { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--light); }
+
+  .lang-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+  .lang-name { font-size: 12.5px; font-weight: 500; }
+  .lang-level { font-family: 'Space Mono', monospace; font-size: 9.5px; color: var(--light); }
+  .dot-row { display: flex; gap: 4px; margin-top: 3px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rule); }
+  .dot.filled { background: var(--accent); }
+
+  .interpersonal { background: #FAFAF8; border-left: 3px solid var(--accent); padding: 14px 16px; margin-top: 4px; }
+  .interpersonal p { font-size: 11.5px; color: var(--mid); line-height: 1.7; margin-bottom: 8px; }
+  .interpersonal p:last-child { margin-bottom: 0; }
+  .interpersonal strong { color: var(--ink); font-weight: 600; }
+
+  @media print {
+    body { background: white; }
+    .page { max-width: 100%; }
+    .header { padding: 36px 48px 28px; }
+    .main { padding: 36px 44px 48px 48px; }
+    .sidebar { padding: 36px 32px 48px 24px; }
+    .name { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <div class="header-top">
+      <div>
+        <div class="eyebrow">Leadership · Innovation · Change</div>
+        <div class="name">David Ferreira Marques</div>
+      </div>
+      <div class="contact-block">
+        <span>Porto / Maia, Portugal</span>
+        <a href="mailto:dferreiramarques@gmail.com">dferreiramarques@gmail.com</a>
+        <a href="https://linkedin.com/in/dferreiramarques">linkedin.com/in/dferreiramarques</a>
+        <a href="https://dferreiramarques.github.io/cv">dferreiramarques.github.io/cv</a>
+      </div>
+    </div>
+    <p class="positioning">
+      Building bridges for change. Creating the conditions for people and organisations to work better.
+      Executing when the path hasn't been mapped yet.
+      <strong>That is how 15+ years across sectors and scales have been spent</strong> —
+      and what distinguishes managing from leading at a time when organisations need both at once.
+      AI didn't change this way of operating. It accelerated it.
+    </p>
+  </header>
+
+  <div class="body">
+    <main class="main">
+
+      <section class="section">
+        <div class="section-label">Professional Experience</div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Operations &amp; Programme Manager</div>
+            <div class="job-period">07/2023 — present</div>
+          </div>
+          <div class="job-org">CDI Portugal · Centro de Inovação Carlos Fiolhais <span class="loc">· Maia</span></div>
+          <p class="job-desc">Built from scratch and operationally led a Norte 2030-funded social innovation lab for youth aged 12–18. Simultaneous management of eight original programmes, team, budget and performance indicators.</p>
+          <ul class="highlights">
+            <li>Developed proprietary operational tools for programme and team management</li>
+            <li>Quarterly OKRs and KPIs aligned with public funding obligations</li>
+            <li>Coordination with Câmara Municipal da Maia, European partners and British Esports Federation</li>
+            <li>Recruited, onboarded and individually mentored a multidisciplinary team</li>
+            <li>Received a spontaneous standing ovation from participants at the awards ceremony — recognition of direct human impact</li>
+          </ul>
+          <div class="job-tags">
+            <span class="tag">Programme Management</span><span class="tag">OKRs / KPIs</span><span class="tag">Bootstrap</span><span class="tag">Mentoring</span><span class="tag">Norte 2030</span>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Innovation Principal</div>
+            <div class="job-period">05/2024 — 12/2024</div>
+          </div>
+          <div class="job-org">FARFETCH <span class="loc">· Porto</span></div>
+          <p class="job-desc">Led strategic digital innovation initiatives at a global listed company (+5,000 employees). Innovation roadmap, KPIs and project management from conception through to delivery.</p>
+          <ul class="highlights">
+            <li>Cross-functional coordination across product, design and engineering in a large-scale Agile environment</li>
+            <li>Management of executive stakeholders with competing priorities and tight timelines</li>
+          </ul>
+          <div class="job-tags">
+            <span class="tag">Strategic Innovation</span><span class="tag">Roadmap</span><span class="tag">Stakeholder Management</span><span class="tag">Agile</span>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Senior Production Manager</div>
+            <div class="job-period">01/2022 — 05/2024</div>
+          </div>
+          <div class="job-org">FARFETCH <span class="loc">· Porto</span></div>
+          <p class="job-desc">Oversaw the global post-production department. Operational leadership of a high-volume creative team, focused on high-performance culture and international brand consistency.</p>
+          <ul class="highlights">
+            <li>Team leadership and mentoring of a creative production team at global scale</li>
+            <li>Process improvement with measurable impact on departmental performance</li>
+            <li>Regular operational metrics reporting to senior management and executive stakeholders</li>
+          </ul>
+          <div class="job-tags">
+            <span class="tag">Production Management</span><span class="tag">Global Operations</span><span class="tag">Continuous Improvement</span><span class="tag">Mentoring</span>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Founder &amp; Managing Director</div>
+            <div class="job-period">02/2024 — present</div>
+          </div>
+          <div class="job-org">Creative Oscillator <span class="loc">· Porto</span>
+            <span class="sub">Service brands: Monco (change management consultancy) · Devity Studio (design &amp; culture)</span>
+          </div>
+          <p class="job-desc">Business structure housing two service brands. Full bootstrap: positioning, delivery processes, commercial materials and coordination of remote partners.</p>
+          <ul class="highlights">
+            <li>Developed replicable delivery processes and playbooks for consultancy projects (Monco)</li>
+            <li>Art direction, curation and production of cultural initiatives (Devity Studio)</li>
+          </ul>
+          <div class="job-tags">
+            <span class="tag">Bootstrap</span><span class="tag">Change Management</span><span class="tag">Consulting</span><span class="tag">Design</span>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Lead Designer — Platform Team</div>
+            <div class="job-period">02/2019 — 07/2019</div>
+          </div>
+          <div class="job-org">Surf &amp; Code <span class="loc">· Matosinhos / London</span></div>
+          <p class="job-desc">Led the product design team at a startup accelerator. Ideation and product-market validation workshops for seed funding rounds in Porto and London.</p>
+          <ul class="highlights">
+            <li>Ideation and product validation workshops for investor seed rounds</li>
+            <li>Led prototyping team and product-market validation framework</li>
+          </ul>
+          <div class="job-tags">
+            <span class="tag">Product Discovery</span><span class="tag">Facilitation</span><span class="tag">Prototyping</span>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Scrum Master &amp; Design Manager</div>
+            <div class="job-period">01/2017 — 01/2019</div>
+          </div>
+          <div class="job-org">Namecheap, Inc. <span class="loc">· Remote (Porto)</span></div>
+          <p class="job-desc">Created and led the global UX department from scratch. Managed distributed teams across Portugal, US, UK, Ukraine and India. Implemented Scrum processes and a company UX Design Framework.</p>
+          <ul class="highlights">
+            <li>Full department bootstrap — from hiring to culture to delivery</li>
+            <li>Individual mentoring of senior and junior designers across three countries</li>
+            <li>Removed operational blockers and ensured continuous delivery flow</li>
+          </ul>
+          <div class="job-tags">
+            <span class="tag">Bootstrap</span><span class="tag">Scrum Master</span><span class="tag">Distributed Teams</span><span class="tag">Mentoring</span>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Course Coordinator &amp; Assistant Lecturer</div>
+            <div class="job-period">09/2007 — 12/2015</div>
+          </div>
+          <div class="job-org">ESAD — Escola Superior de Artes e Design <span class="loc">· Matosinhos</span></div>
+          <p class="job-desc">Coordinated the Product Design course and taught Design Project, Models &amp; Prototypes and Digital Lab. Member of the Pedagogical Council. Organised international workshops.</p>
+          <div class="job-tags">
+            <span class="tag">Pedagogical Leadership</span><span class="tag">Mentoring</span><span class="tag">Curriculum Coordination</span>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="section" style="margin-bottom:0">
+        <div class="section-label">Way of Working</div>
+        <ul class="highlights" style="margin-top:12px">
+          <li><strong>Bridges for change</strong> — not as a consultant optimising what exists, but as someone who enters, reads the context, and builds — with people, for people, with speed and without waste</li>
+          <li><strong>Systems that outlast their creator</strong> — operational processes designed to be independent of whoever built them</li>
+          <li><strong>Individual leadership presence</strong> — every team member receives attention, fairness and accountability; teams leave better than they arrived</li>
+          <li><strong>Synthetic thinking</strong> — radical concepts translated into accessible language without losing depth; first principles over frameworks</li>
+          <li><strong>AI as an operational lever</strong> — integrated into daily processes; what changes is execution speed, not judgement</li>
+          <li><strong>Cross-domain references</strong> — musician, cinephile, reader; perspectives that expand the solution space for teams</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <aside class="sidebar">
+
+      <section class="section">
+        <div class="section-label">Skills</div>
+        <div class="skill-group">
+          <div class="skill-group-name">Leadership &amp; Operations</div>
+          <div class="skill-list">Programme management<br>Department bootstrap<br>OKRs &amp; KPIs<br>Lean / Continuous improvement<br>Resource planning<br>Budget management</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-name">People &amp; Process</div>
+          <div class="skill-list">Individual mentoring<br>Servant leadership<br>Workshop facilitation<br>Scrum / Agile<br>Stakeholder management<br>Vendor coordination</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-name">Digital Tools</div>
+          <div class="skill-list">Jira · Notion · Asana<br>Google Workspace · M365<br>Dashboards &amp; reporting<br>AI / process automation<br>HTML / JS / Python</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Interpersonal Profile</div>
+        <div class="interpersonal">
+          <p><strong>Fairness &amp; transparency</strong> — teams always know where they stand and why. No hidden agenda.</p>
+          <p><strong>Active listening</strong> — reads people with precision. Identifies what's unsaid before it's said.</p>
+          <p><strong>Synthetic thinking</strong> — radical concepts in accessible language without losing depth.</p>
+          <p><strong>Cultural sensitivity</strong> — musician, cinephile, reader. References that expand the solution space.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Certifications</div>
+        <div class="cert-item">Certified Scrum Master</div>
+        <div class="cert-item">Lean Six Sigma Yellow Belt</div>
+        <div class="cert-item">Design Thinking: CJM</div>
+        <div class="cert-item">User Stories for Agile Scrum</div>
+        <div class="cert-item">VSM Specialist</div>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Education</div>
+        <div class="edu-item">
+          <div class="edu-degree">MA — New Product Development</div>
+          <div class="edu-school">ESAD, Matosinhos</div>
+          <div class="edu-year">2011–2012</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">PG — Design Management</div>
+          <div class="edu-school">ESAD, Matosinhos</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">BA — Industrial Design</div>
+          <div class="edu-school">ESAD, Matosinhos</div>
+          <div class="edu-year">2000–2006</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Learning from Users</div>
+          <div class="edu-school">Fraunhofer, Porto</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-label">Languages</div>
+        <div class="lang-item">
+          <div><div class="lang-name">Portuguese</div>
+          <div class="dot-row"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div></div>
+          <div class="lang-level">Native</div>
+        </div>
+        <div class="lang-item">
+          <div><div class="lang-name">English</div>
+          <div class="dot-row"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div></div>
+          <div class="lang-level">Fluent C1</div>
+        </div>
+        <div class="lang-item">
+          <div><div class="lang-name">Spanish</div>
+          <div class="dot-row"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div></div></div>
+          <div class="lang-level">Intermediate B1</div>
+        </div>
+      </section>
+
+    </aside>
+  </div>
+</div>
+
+<a href="index.html" style="position:fixed;bottom:28px;right:28px;z-index:999;display:flex;align-items:center;gap:8px;background:#0D0D0D;color:#F5F0E8;font-family:monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:10px 16px;border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 20px rgba(0,0,0,0.18);" onmouseover="this.style.background='#FF3B1F'" onmouseout="this.style.background='#0D0D0D'">← Index</a>
+
+</body>
+</html>

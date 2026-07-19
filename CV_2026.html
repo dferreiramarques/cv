@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Ferreira Marques — CV PT</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+  :root{--ink:#0D0D0D;--mid:#4A4A4A;--light:#9A9A9A;--rule:#E0E0E0;--accent:#FF3B1F;--white:#FFFFFF;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Space Grotesk',sans-serif;background:#F7F6F3;color:var(--ink);font-size:11.8px;line-height:1.5;}
+  .page{width:210mm;height:297mm;background:var(--white);margin:12px auto;display:grid;grid-template-rows:auto 1fr;overflow:hidden;}
+  @media print{@page{size:A4 portrait;margin:0;}html,body{background:white;margin:0;padding:0;}.page{margin:0;page-break-after:always;break-after:page;}.page:last-child{page-break-after:auto;break-after:auto;}}
+  @media screen{body{padding:24px 0;}.page{box-shadow:0 2px 24px rgba(0,0,0,0.10);}}
+  .hdr{padding:28px 44px 20px;border-bottom:1.5px solid var(--ink);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:3px;color:var(--accent);margin-bottom:5px;}
+  .name{font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1;}
+  .positioning{margin-top:10px;font-size:11.5px;color:var(--mid);line-height:1.6;border-left:2.5px solid var(--accent);padding-left:14px;max-width:520px;}
+  .positioning strong{color:var(--ink);font-weight:600;}
+  .contact{text-align:right;}.contact a,.contact span{display:block;font-family:'Space Mono',monospace;font-size:9px;color:var(--mid);text-decoration:none;line-height:1.9;}
+  .hdr2{padding:14px 44px 12px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;}
+  .hdr2-name{font-size:13px;font-weight:700;}.hdr2-pg{font-family:'Space Mono',monospace;font-size:8.5px;color:var(--light);text-transform:uppercase;letter-spacing:2px;}
+  .cols{display:grid;grid-template-columns:1fr 192px;overflow:hidden;height:100%;}
+  .main{padding:18px 28px 20px 44px;border-right:1px solid var(--rule);overflow:hidden;}
+  .side{padding:18px 20px 20px 18px;overflow:hidden;}
+  .sec{margin-bottom:14px;}.sec:last-child{margin-bottom:0;}
+  .lbl{font-family:'Space Mono',monospace;font-size:7.5px;text-transform:uppercase;letter-spacing:3px;color:var(--accent);padding-bottom:5px;border-bottom:1.5px solid var(--accent);display:inline-block;margin-bottom:11px;}
+  .job{margin-bottom:11px;padding-bottom:11px;border-bottom:1px solid var(--rule);}
+  .job:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .jh{display:flex;justify-content:space-between;gap:8px;margin-bottom:1px;}
+  .jt{font-size:12px;font-weight:600;letter-spacing:-0.2px;line-height:1.2;}
+  .jp{font-family:'Space Mono',monospace;font-size:8.5px;color:var(--light);white-space:nowrap;padding-top:2px;}
+  .jo{font-size:10.5px;font-weight:500;color:var(--mid);margin-bottom:5px;}
+  .jo .loc{color:var(--light);font-weight:400;}
+  .jo .sub{display:block;font-size:9.5px;color:var(--light);font-style:italic;margin-top:1px;}
+  .jd{font-size:11px;color:var(--mid);line-height:1.55;margin-bottom:5px;}
+  ul.bul{list-style:none;margin-bottom:5px;}
+  ul.bul li{font-size:11px;color:var(--mid);line-height:1.45;padding-left:12px;position:relative;margin-bottom:2px;}
+  ul.bul li::before{content:"→";position:absolute;left:0;color:var(--accent);font-size:9px;top:2px;}
+  ul.bul li strong{color:var(--ink);}
+  .tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;}
+  .tag{font-family:'Space Mono',monospace;font-size:7.5px;text-transform:uppercase;letter-spacing:0.5px;padding:2px 5px;border:1px solid var(--rule);color:var(--light);border-radius:2px;}
+  .sg{margin-bottom:10px;}.sgn{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink);margin-bottom:3px;}.sgl{font-size:10.5px;color:var(--mid);line-height:1.75;}
+  .cert{font-size:10.5px;color:var(--mid);line-height:1.45;padding-left:11px;position:relative;margin-bottom:3px;}
+  .cert::before{content:"✓";position:absolute;left:0;color:var(--accent);font-size:8.5px;}
+  .edu{margin-bottom:8px;}.edeg{font-size:11px;font-weight:600;line-height:1.25;}.esch{font-size:10px;color:var(--mid);}.eyr{font-family:'Space Mono',monospace;font-size:8.5px;color:var(--light);}
+  .lang{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+  .ln{font-size:11px;font-weight:500;}.ll{font-family:'Space Mono',monospace;font-size:8.5px;color:var(--light);}
+  .dots{display:flex;gap:3px;margin-top:2px;}.d{width:5px;height:5px;border-radius:50%;background:var(--rule);}.d.on{background:var(--accent);}
+  .interp{background:#FAFAF8;border-left:2px solid var(--accent);padding:8px 10px;margin-top:2px;}
+  .interp p{font-size:10.5px;color:var(--mid);line-height:1.6;margin-bottom:5px;}.interp p:last-child{margin-bottom:0;}.interp strong{color:var(--ink);font-weight:600;}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="hdr">
+    <div>
+      <div class="eyebrow">Liderança · Inovação · Mudança</div>
+      <div class="name">David Ferreira Marques</div>
+      <p class="positioning">Construir pontes para a mudança. Criar condições para que as pessoas e as organizações trabalhem melhor. Executar quando o caminho ainda não está traçado. <strong>É assim que tem sido trabalhado, ao longo de 15+ anos, em sectores e escalas muito diferentes</strong> — e é o que distingue gerir de liderar numa altura em que as organizações precisam de ambos ao mesmo tempo. A IA não mudou esta forma de operar. Acelerou-a.</p>
+    </div>
+    <div class="contact">
+      <span>Porto / Maia, Portugal</span>
+      <a href="mailto:dferreiramarques@gmail.com">dferreiramarques@gmail.com</a>
+      <a href="https://linkedin.com/in/dferreiramarques">linkedin.com/in/dferreiramarques</a>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="main">
+      <div class="sec">
+        <div class="lbl">Experiência</div>
+        <div class="job">
+          <div class="jh"><div class="jt">Gestor de Programas & Operações</div><div class="jp">07/2023 — atual</div></div>
+          <div class="jo">CDI Portugal · Centro de Inovação Carlos Fiolhais <span class="loc">· Maia</span></div>
+          <div class="jd">Construção de raiz e liderança operacional de um laboratório de inovação social para jovens (12–18 anos), co-financiado pelo Norte 2030. Gestão simultânea de oito programas, equipa, orçamento e indicadores de desempenho.</div>
+          <ul class="bul">
+            <li>Desenvolvimento de ferramentas operacionais próprias para gestão de programas e equipa</li>
+            <li>OKRs e KPIs trimestrais alinhados com obrigações de financiamento público</li>
+            <li>Coordenação com Câmara Municipal da Maia, parceiros europeus e British Esports Federation</li>
+            <li>Recrutamento, onboarding e mentoria individual de equipa multidisciplinar</li>
+            <li>Ovação espontânea dos participantes na cerimónia de prémios — reconhecimento de impacto humano direto</li>
+          </ul>
+          <div class="tags"><span class="tag">Gestão de Programas</span><span class="tag">OKRs / KPIs</span><span class="tag">Bootstrap</span><span class="tag">Mentoria</span><span class="tag">Norte 2030</span></div>
+        </div>
+        <div class="job">
+          <div class="jh"><div class="jt">Innovation Principal</div><div class="jp">05/2024 — 12/2024</div></div>
+          <div class="jo">FARFETCH <span class="loc">· Porto</span></div>
+          <div class="jd">Liderança de iniciativas estratégicas de inovação digital em empresa cotada com +5.000 colaboradores. Roadmap de inovação, KPIs e gestão de projetos da conceção à implementação.</div>
+          <ul class="bul">
+            <li>Coordenação transversal entre produto, design e engenharia em contexto Agile de grande escala</li>
+            <li>Gestão de stakeholders executivos com prioridades divergentes e timelines apertadas</li>
+          </ul>
+          <div class="tags"><span class="tag">Inovação Estratégica</span><span class="tag">Roadmap</span><span class="tag">Stakeholder Management</span><span class="tag">Agile</span></div>
+        </div>
+        <div class="job">
+          <div class="jh"><div class="jt">Gestor de Produção Sénior</div><div class="jp">01/2022 — 05/2024</div></div>
+          <div class="jo">FARFETCH <span class="loc">· Porto</span></div>
+          <div class="jd">Supervisão do departamento de pós-produção global. Liderança de equipa criativa em contexto de alto volume, com foco em cultura de alta performance e consistência de marca internacional.</div>
+          <ul class="bul">
+            <li>Gestão e mentoria de equipa de produção criativa em escala global</li>
+            <li>Melhoria de processos com impacto mensurável no desempenho departamental</li>
+            <li>Reporte de métricas operacionais a gestão sénior e stakeholders executivos</li>
+          </ul>
+          <div class="tags"><span class="tag">Gestão de Produção</span><span class="tag">Operações Globais</span><span class="tag">Melhoria Contínua</span><span class="tag">Mentoria</span></div>
+        </div>
+        <div class="job">
+          <div class="jh"><div class="jt">Fundador & Gestor</div><div class="jp">02/2024 — atual</div></div>
+          <div class="jo">Creative Oscillator <span class="loc">· Porto</span><span class="sub">Marcas: Monco (consultoria gestão da mudança) · Devity Studio (design e cultura)</span></div>
+          <div class="jd">Estrutura empresarial com duas marcas de serviço. Bootstrap completo: posicionamento, processos de entrega, materiais comerciais e coordenação de parceiros remotos.</div>
+          <div class="tags"><span class="tag">Bootstrap</span><span class="tag">Gestão da Mudança</span><span class="tag">Consultoria</span><span class="tag">Design</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="sec">
+        <div class="lbl">Competências</div>
+        <div class="sg"><div class="sgn">Liderança & Operações</div>
+          <div class="sgl">Gestão de programas<br>Bootstrap de departamentos<br>OKRs & KPIs<br>Lean / Melhoria contínua<br>Planeamento de recursos<br>Gestão de orçamentos</div></div>
+        <div class="sg"><div class="sgn">Pessoas & Processos</div>
+          <div class="sgl">Mentoria individual<br>Servant leadership<br>Facilitação de workshops<br>Scrum / Agile<br>Stakeholder management</div></div>
+        <div class="sg"><div class="sgn">Ferramentas</div>
+          <div class="sgl">Jira · Notion · Asana<br>Google Workspace · M365<br>IA / automação<br>HTML / JS / Python</div></div>
+      </div>
+      <div class="sec">
+        <div class="lbl">Certificações</div>
+        <div class="cert">Certified Scrum Master</div>
+        <div class="cert">Lean Six Sigma YB</div>
+        <div class="cert">Design Thinking: CJM</div>
+        <div class="cert">User Stories Agile</div>
+        <div class="cert">VSM Specialist</div>
+      </div>
+      <div class="sec">
+        <div class="lbl">Línguas</div>
+        <div class="lang"><div><div class="ln">Português</div><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div></div></div><div class="ll">Nativo</div></div>
+        <div class="lang"><div><div class="ln">Inglês</div><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d"></div></div></div><div class="ll">Fluente C1</div></div>
+        <div class="lang"><div><div class="ln">Espanhol</div><div class="dots"><div class="d on"></div><div class="d on"></div><div class="d on"></div><div class="d"></div><div class="d"></div></div></div><div class="ll">Intermédio</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="hdr2">
+    <div class="hdr2-name">David Ferreira Marques</div>
+    <div class="hdr2-pg">CV · Página 2 de 2</div>
+  </div>
+  <div class="cols">
+    <div class="main">
+      <div class="sec">
+        <div class="lbl">Experiência (continuação)</div>
+        <div class="job">
+          <div class="jh"><div class="jt">Lead Designer — Platform Team</div><div class="jp">02/2019 — 07/2019</div></div>
+          <div class="jo">Surf & Code <span class="loc">· Matosinhos / Londres</span></div>
+          <div class="jd">Liderança da equipa de design de produto de uma aceleradora de startups. Workshops de ideação e validação produto-mercado para rondas de financiamento seed em Porto e Londres.</div>
+          <ul class="bul">
+            <li>Workshops de ideação e validação de produto para financiamento seed</li>
+            <li>Liderança da equipa de protótipos e framework de validação produto-mercado</li>
+          </ul>
+          <div class="tags"><span class="tag">Product Discovery</span><span class="tag">Facilitação</span><span class="tag">Prototipagem</span></div>
+        </div>
+        <div class="job">
+          <div class="jh"><div class="jt">Scrum Master & Design Manager</div><div class="jp">01/2017 — 01/2019</div></div>
+          <div class="jo">Namecheap, Inc. <span class="loc">· Remoto (Porto)</span></div>
+          <div class="jd">Criação e liderança do departamento global de UX de raiz. Gestão de equipas distribuídas em Portugal, EUA, Reino Unido, Ucrânia e Índia.</div>
+          <ul class="bul">
+            <li>Bootstrap completo do departamento — da contratação à cultura à entrega</li>
+            <li>Mentoria individual de designers em três países</li>
+            <li>Remoção de bloqueios operacionais e garantia de fluxo de entrega contínuo</li>
+          </ul>
+          <div class="tags"><span class="tag">Bootstrap</span><span class="tag">Scrum Master</span><span class="tag">Equipas Distribuídas</span><span class="tag">Mentoria</span></div>
+        </div>
+        <div class="job">
+          <div class="jh"><div class="jt">Coordenador de Curso & Professor Assistente</div><div class="jp">09/2007 — 12/2015</div></div>
+          <div class="jo">ESAD — Escola Superior de Artes e Design <span class="loc">· Matosinhos</span></div>
+          <div class="jd">Coordenação do curso de Design de Produto e docência em Design de Projeto, Modelos & Protótipos e Laboratório Digital. Membro do Conselho Pedagógico. Organização de workshops internacionais.</div>
+          <div class="tags"><span class="tag">Liderança Pedagógica</span><span class="tag">Mentoria</span><span class="tag">Coordenação Curricular</span></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="lbl">Modelo de Trabalho</div>
+        <ul class="bul" style="margin-top:8px;">
+          <li><strong>Pontes para a mudança</strong> — entro, leio o contexto, e construo — com as pessoas, para as pessoas, com velocidade e sem desperdício</li>
+          <li><strong>Sistemas que sobrevivem ao criador</strong> — processos desenhados para serem independentes de quem os criou</li>
+          <li><strong>Presença individual</strong> — cada membro da equipa recebe atenção, justiça e exigência</li>
+          <li><strong>Pensamento sintético</strong> — desmonto problemas complexos; conceitos radicais em linguagem acessível</li>
+          <li><strong>IA como alavanca</strong> — integrada nos processos; o que muda é a velocidade, não o julgamento</li>
+          <li><strong>Referências transversais</strong> — músico, cinéfilo, leitor; perspectivas que expandem soluções</li>
+        </ul>
+      </div>
+    </div>
+    <div class="side">
+      <div class="sec">
+        <div class="lbl">Perfil Interpessoal</div>
+        <div class="interp">
+          <p><strong>Justiça e transparência</strong> — as equipas sabem sempre onde estão e porquê.</p>
+          <p><strong>Escuta ativa</strong> — identifico o que está por dizer antes de ser dito.</p>
+          <p><strong>Pensamento sintético</strong> — conceitos radicais em linguagem acessível.</p>
+          <p><strong>Sensibilidade cultural</strong> — músico, cinéfilo, leitor. Referências que expandem soluções.</p>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="lbl">Educação</div>
+        <div class="edu"><div class="edeg">MA — New Product Development</div><div class="esch">ESAD, Matosinhos</div><div class="eyr">2011–2012</div></div>
+        <div class="edu"><div class="edeg">PG — Gestão do Design</div><div class="esch">ESAD, Matosinhos</div></div>
+        <div class="edu"><div class="edeg">Licenciatura em Design Industrial</div><div class="esch">ESAD, Matosinhos</div><div class="eyr">2000–2006</div></div>
+        <div class="edu"><div class="edeg">Learning from Users</div><div class="esch">Fraunhofer, Porto</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="index.html" style="position:fixed;bottom:28px;right:28px;z-index:999;display:flex;align-items:center;gap:8px;background:#0D0D0D;color:#F5F0E8;font-family:monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:10px 16px;border:1px solid rgba(255,255,255,0.1);box-shadow:0 4px 20px rgba(0,0,0,0.18);transition:background 0.2s;" onmouseover="this.style.background='#FF3B1F'" onmouseout="this.style.background='#0D0D0D'">← Index</a>
+
+</body>
+</html>
